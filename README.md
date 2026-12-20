@@ -1,21 +1,19 @@
 # Student Records
 
-A modular JavaFX application for a student table. This snapshot introduces an `ObservableList`, table columns, and selection-based deletion. The Status column is an exercise starter.
+A modular JavaFX application for a student table. This snapshot completes the derived-status exercise. The `main` branch contains the full application.
 
 ## Teaching steps
 
 | Branch | What changes |
 | --- | --- |
 | `step-1` | Sign in, `UserSession`, and sign out. |
-| `step-2` | Exercise starter: calculate the derived status in `Student.status()`. |
-| `step-3` | Prepared solution to the status exercise. |
-
-See [TASKS.md](TASKS.md) before viewing `step-3`.
+| `step-2` | Exercise starter: calculate the derived status. |
+| `step-3` | Solution: return the correct label from `Student.status()`. |
 
 ## Run
 
-Open this folder as a Maven project with **JDK 25**. Select the shared IntelliJ **Launcher** configuration, or run `./mvnw javafx:run` (`mvnw.cmd javafx:run` on Windows). Sign in with **instructor / demo123**. The project uses a named Java module and in-memory sample data; no database is needed.
+Open this folder as a Maven project with **JDK 25**. Select the shared IntelliJ **Launcher** configuration, or run `./mvnw javafx:run` (`mvnw.cmd javafx:run` on Windows). Sign in with **instructor / demo123**. Student data is in memory.
 
 ## How this snapshot works
 
-`StudentData.sampleStudents()` returns `ObservableList<Student>`. `MainController` connects record fields to table columns, reads the selected row through `getSelectionModel().getSelectedItem()`, and removes it from the source list. The Status column calls `Student.status()`, which currently returns a placeholder until students complete the task.
+`StudentData.sampleStudents()` creates an `ObservableList<Student>` for the table. `Student.status()` checks the average from highest threshold to lowest and derives the label without storing a separate status field. `MainController` connects each column to a record value and removes a selected student from the source list. With no selection, deletion shows a warning.

@@ -15,7 +15,9 @@ public record Student(String firstName, String lastName, String indexNumber, Str
 
     /** Derived value: status is not stored as a model field. */
     public String status() {
-        // TODO: calculate the status from average. See TASKS.md.
-        return "To be calculated";
+        if (average >= 9.0) return "Excellent";
+        if (average >= 8.0) return "Very good";
+        if (average >= 7.0) return "Good";
+        return "Satisfactory";
     }
 }
