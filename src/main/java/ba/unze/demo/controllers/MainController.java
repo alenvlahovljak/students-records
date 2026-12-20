@@ -7,12 +7,15 @@ import ba.unze.demo.service.StudentData;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.ObservableList;
+import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Pagination;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -21,7 +24,10 @@ import java.io.IOException;
 import java.util.Locale;
 
 public class MainController {
+    private static final int PAGE_SIZE = 5;
     @FXML private Label userLabel;
+    @FXML private Label pageLabel;
+    @FXML private Pagination pagination;
     @FXML private TableView<Student> tableView;
     @FXML private TableColumn<Student, String> firstNameColumn;
     @FXML private TableColumn<Student, String> lastNameColumn;
@@ -52,10 +58,33 @@ public class MainController {
         filtered = new FilteredList<>(students, student -> true);
         sorted = new SortedList<>(filtered);
         sorted.comparatorProperty().bind(tableView.comparatorProperty());
-        tableView.setItems(sorted);
+        sorted.addListener((ListChangeListener<Student>) change -> updatePages());
+        pagination.setPageFactory(index -> {
+            showPage(index);
+            return tableView;
+        });
+        updatePages();
 
         searchField.textProperty().addListener((obs, oldValue, newValue) -> updateFilter());
         majorComboBox.valueProperty().addListener((obs, oldValue, newValue) -> updateFilter());
+    }
+
+    private void updatePages() {
+        int count = Math.max(1, (sorted.size() + PAGE_SIZE - 1) / PAGE_SIZE);
+        pagination.setPageCount(count);
+        if (pagination.getCurrentPageIndex() >= count) {
+            pagination.setCurrentPageIndex(count - 1);
+        }
+        showPage(pagination.getCurrentPageIndex());
+    }
+
+    private void showPage(int index) {
+        int from = Math.min(index * PAGE_SIZE, sorted.size());
+        int to = Math.min(from + PAGE_SIZE, sorted.size());
+        tableView.getSelectionModel().clearSelection();
+        tableView.setItems(FXCollections.observableArrayList(sorted.subList(from, to)));
+        pageLabel.setText(sorted.isEmpty() ? "No results" :
+                "Showing " + (from + 1) + "–" + to + " of " + sorted.size());
     }
 
     private void updateFilter() {

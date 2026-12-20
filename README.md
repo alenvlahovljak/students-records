@@ -1,6 +1,6 @@
 # Student Records
 
-A modular JavaFX application with a searchable and sortable student table. This snapshot completes the combined-filter exercise.
+A modular JavaFX application for searching, sorting, and paging through student records. This snapshot adds pagination after the two transformation lists.
 
 ## Teaching steps
 
@@ -10,7 +10,8 @@ A modular JavaFX application with a searchable and sortable student table. This 
 | `step-2` | Derived-status exercise starter. |
 | `step-3` | Derived-status solution. |
 | `step-4` | Combined-filter exercise starter. |
-| `step-5` | Search, major filter, and sorting solution. |
+| `step-5` | Combined-filter solution. |
+| `step-6` | Add five-row pages after filtering and sorting. |
 
 ## Run
 
@@ -18,4 +19,4 @@ Open this folder as a Maven project with **JDK 25**. Select the shared IntelliJ 
 
 ## How this snapshot works
 
-`updateFilter()` combines an optional text query with the selected major. `All` disables only the major condition. The text condition searches first name, last name, and index number without case sensitivity. The `FilteredList` remains connected to the source list, and `SortedList.comparatorProperty()` is bound to the table comparator so header clicks sort the current result.
+`Pagination` displays five rows from the `SortedList` at a time. The list has already been filtered and sorted, so a page is only a view of the result. `updatePages()` recalculates the count after changes and clamps an invalid page index. `showPage()` copies the current range into the visible table. The source `ObservableList` remains the single source of truth.
