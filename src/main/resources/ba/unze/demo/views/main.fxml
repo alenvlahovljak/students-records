@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ba.unze.demo.controllers.MainController" styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="toolbar">
+            <Label text="Students" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel"/>
+            <Button text="Sign out" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane styleClass="content">
+            <Label text="The student table will appear here." styleClass="subtitle"/>
+        </StackPane>
+    </center>
+</BorderPane>

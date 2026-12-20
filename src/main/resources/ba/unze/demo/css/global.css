@@ -1,0 +1,9 @@
+.root { -fx-font-family: "Arial"; -fx-font-size: 14px; -fx-background-color: #f4f7fb; }
+.app-root, .login-background { -fx-background-color: #f4f7fb; }
+.login-card { -fx-padding: 35; -fx-background-color: white; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, #ccd6e0, 20, 0.15, 0, 5); }
+.title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #16324f; }
+.subtitle, .hint { -fx-text-fill: #617184; }
+.toolbar { -fx-padding: 18 24; -fx-background-color: white; }
+.content { -fx-padding: 24; }
+.primary-button { -fx-background-color: #1766a4; -fx-text-fill: white; -fx-font-weight: bold; }
+.error-text { -fx-text-fill: #a92424; }
