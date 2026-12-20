@@ -148,8 +148,7 @@ public class MainController {
         Path destination = choosePdf("student-list.pdf");
         if (destination == null) return;
         try {
-            // TODO: export all matching rows, not only the current page.
-            pdfService.exportList(List.copyOf(tableView.getItems()), destination);
+            pdfService.exportList(List.copyOf(sorted), destination);
             showSuccess(destination);
         } catch (IOException | RuntimeException exception) {
             showError(exception);
