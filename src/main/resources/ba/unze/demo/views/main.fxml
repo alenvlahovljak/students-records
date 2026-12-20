@@ -24,6 +24,18 @@
                 <Button text="Export confirmation (PDF)" onAction="#handleExportSelected"/>
                 <Button text="Export list (PDF)" onAction="#handleExportList"/>
             </HBox>
+            <TitledPane text="Add a student" collapsible="false">
+                <content>
+                    <FlowPane hgap="10" vgap="10">
+                        <TextField fx:id="firstNameInput" promptText="First name" prefWidth="140"/>
+                        <TextField fx:id="lastNameInput" promptText="Last name" prefWidth="140"/>
+                        <TextField fx:id="indexInput" promptText="Index number" prefWidth="130"/>
+                        <ComboBox fx:id="majorInput" promptText="Major" prefWidth="200"/>
+                        <TextField fx:id="averageInput" promptText="Average (6–10)" prefWidth="125"/>
+                        <Button text="Add student" onAction="#handleAddStudent" styleClass="primary-button"/>
+                    </FlowPane>
+                </content>
+            </TitledPane>
         </VBox>
     </center>
     <fx:define>

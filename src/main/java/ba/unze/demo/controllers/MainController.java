@@ -42,6 +42,11 @@ public class MainController {
     @FXML private TableColumn<Student, String> statusColumn;
     @FXML private TextField searchField;
     @FXML private ComboBox<String> majorComboBox;
+    @FXML private TextField firstNameInput;
+    @FXML private TextField lastNameInput;
+    @FXML private TextField indexInput;
+    @FXML private ComboBox<String> majorInput;
+    @FXML private TextField averageInput;
     private final ObservableList<Student> students = StudentData.sampleStudents();
     private final PdfService pdfService = new PdfService();
     private FilteredList<Student> filtered;
@@ -59,6 +64,7 @@ public class MainController {
         statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().status()));
         majorComboBox.getItems().add("All");
         students.stream().map(Student::major).distinct().sorted().forEach(majorComboBox.getItems()::add);
+        students.stream().map(Student::major).distinct().sorted().forEach(majorInput.getItems()::add);
         majorComboBox.setValue("All");
 
         filtered = new FilteredList<>(students, student -> true);
@@ -120,6 +126,47 @@ public class MainController {
             return;
         }
         students.remove(selected);
+    }
+
+    @FXML
+    private void handleAddStudent() {
+        String firstName = firstNameInput.getText().trim();
+        String lastName = lastNameInput.getText().trim();
+        String indexNumber = indexInput.getText().trim();
+        String major = majorInput.getValue();
+        if (firstName.isEmpty() || lastName.isEmpty() || indexNumber.isEmpty() || major == null) {
+            new Alert(Alert.AlertType.WARNING, "Complete every student field.").showAndWait();
+            return;
+        }
+        if (students.stream().anyMatch(student -> student.indexNumber().equalsIgnoreCase(indexNumber))) {
+            new Alert(Alert.AlertType.WARNING, "This index number is already in the table.").showAndWait();
+            return;
+        }
+        double average;
+        try {
+            average = Double.parseDouble(averageInput.getText().trim());
+        } catch (NumberFormatException exception) {
+            new Alert(Alert.AlertType.WARNING, "Enter a numeric average between 6 and 10.").showAndWait();
+            return;
+        }
+        if (!Double.isFinite(average) || average < 6.0 || average > 10.0) {
+            new Alert(Alert.AlertType.WARNING, "Average must be between 6 and 10.").showAndWait();
+            return;
+        }
+
+        Student added = new Student(firstName, lastName, indexNumber, major, average);
+        students.add(added);
+        searchField.clear();
+        majorComboBox.setValue("All");
+        int page = sorted.indexOf(added) / PAGE_SIZE;
+        pagination.setCurrentPageIndex(page);
+        showPage(page);
+        tableView.getSelectionModel().select(added);
+        firstNameInput.clear();
+        lastNameInput.clear();
+        indexInput.clear();
+        majorInput.setValue(null);
+        averageInput.clear();
     }
 
     @FXML

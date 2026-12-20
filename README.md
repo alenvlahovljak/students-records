@@ -4,7 +4,7 @@ A JavaFX application for signing in, browsing student records, filtering and sor
 
 ## Teaching steps
 
-Each `step-N` branch is a cumulative snapshot. Each step has its own commit; `main` points to the completed Step 8 application. Exercise starters compile and include `TASKS.md`; try them before opening the following solution branch.
+Each `step-N` branch is a cumulative snapshot. Each step has its own commit; `main` points to the completed Step 9 application. Exercise starters compile and include `TASKS.md`; try them before opening the following solution branch.
 
 | Branch | What changes |
 | --- | --- |
@@ -16,6 +16,7 @@ Each `step-N` branch is a cumulative snapshot. Each step has its own commit; `ma
 | `step-6` | Add `Pagination` with five rows per page. |
 | `step-7` | Exercise starter: make list export include all filtered and sorted pages. |
 | `step-8` | Solution to the complete PDF-list exercise. |
+| `step-9` | Add new students dynamically to the source `ObservableList`. |
 
 To inspect a snapshot, run `git switch step-4` and read `TASKS.md`. Return to the completed application with `git switch main`.
 
@@ -41,6 +42,8 @@ These are local classroom credentials. `UserSession` stores a password-free `Use
 `FilteredList` combines the text in the search field with the major selected in the `ComboBox`. **All** disables the major filter. `SortedList` wraps the filtered list and binds its comparator to `tableView.comparatorProperty()`, so clicking a column header sorts the complete result. `Pagination` displays five rows from that result on each page and updates when the result changes.
 
 **Delete selected** reads `tableView.getSelectionModel().getSelectedItem()`. It warns when no row is selected and otherwise removes that student from the source `ObservableList`. The displayed rows and page count then update.
+
+**Add student** validates the five form values, rejects duplicate index numbers, and adds a new `Student` to the same source list. The controller clears active filters, moves to the new student's page, and selects the row. Sorting, pagination, the derived status, and PDF list export all use the updated data. The change lasts until the main screen is reopened because this project stores records only in memory.
 
 ### PDF export
 
@@ -71,4 +74,4 @@ In IntelliJ, add `PDF_FONT_PATH` under **Run → Edit Configurations → Launche
 
 ## Check the result
 
-Run `./mvnw test` (`mvnw.cmd test` on Windows). The tests generate both PDFs and extract their text to check accented characters, escaped markup, and list order. For the UI, try an empty selection, combine a search with a major filter, sort by average, change pages, delete a row, and export the result.
+Run `./mvnw test` (`mvnw.cmd test` on Windows). The tests generate both PDFs and extract their text to check accented characters, escaped markup, and list order. For the UI, try an empty selection, combine a search with a major filter, sort by average, change pages, delete a row, add a student, and export the updated result.
