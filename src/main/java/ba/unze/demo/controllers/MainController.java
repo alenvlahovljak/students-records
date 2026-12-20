@@ -59,8 +59,17 @@ public class MainController {
     }
 
     private void updateFilter() {
-        // TODO: combine the search text and selected major. See TASKS.md.
-        filtered.setPredicate(student -> true);
+        String query = searchField.getText().trim().toLowerCase(Locale.ROOT);
+        String chosenMajor = majorComboBox.getValue();
+        filtered.setPredicate(student -> {
+            boolean matchesMajor = chosenMajor == null || "All".equals(chosenMajor)
+                    || chosenMajor.equals(student.major());
+            boolean matchesText = query.isEmpty()
+                    || student.firstName().toLowerCase(Locale.ROOT).contains(query)
+                    || student.lastName().toLowerCase(Locale.ROOT).contains(query)
+                    || student.indexNumber().toLowerCase(Locale.ROOT).contains(query);
+            return matchesMajor && matchesText;
+        });
     }
 
     public void setApplication(StudentRecordsApplication application, UserSession session) {
