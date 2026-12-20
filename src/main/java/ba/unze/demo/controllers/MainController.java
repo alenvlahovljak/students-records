@@ -7,13 +7,18 @@ import ba.unze.demo.service.StudentData;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 import java.io.IOException;
+import java.util.Locale;
 
 public class MainController {
     @FXML private Label userLabel;
@@ -24,7 +29,11 @@ public class MainController {
     @FXML private TableColumn<Student, String> majorColumn;
     @FXML private TableColumn<Student, Double> averageColumn;
     @FXML private TableColumn<Student, String> statusColumn;
+    @FXML private TextField searchField;
+    @FXML private ComboBox<String> majorComboBox;
     private final ObservableList<Student> students = StudentData.sampleStudents();
+    private FilteredList<Student> filtered;
+    private SortedList<Student> sorted;
     private StudentRecordsApplication application;
 
     @FXML
@@ -36,7 +45,22 @@ public class MainController {
         majorColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().major()));
         averageColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(cell.getValue().average()));
         statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().status()));
-        tableView.setItems(students);
+        majorComboBox.getItems().add("All");
+        students.stream().map(Student::major).distinct().sorted().forEach(majorComboBox.getItems()::add);
+        majorComboBox.setValue("All");
+
+        filtered = new FilteredList<>(students, student -> true);
+        sorted = new SortedList<>(filtered);
+        sorted.comparatorProperty().bind(tableView.comparatorProperty());
+        tableView.setItems(sorted);
+
+        searchField.textProperty().addListener((obs, oldValue, newValue) -> updateFilter());
+        majorComboBox.valueProperty().addListener((obs, oldValue, newValue) -> updateFilter());
+    }
+
+    private void updateFilter() {
+        // TODO: combine the search text and selected major. See TASKS.md.
+        filtered.setPredicate(student -> true);
     }
 
     public void setApplication(StudentRecordsApplication application, UserSession session) {

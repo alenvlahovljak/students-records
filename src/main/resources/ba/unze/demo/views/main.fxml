@@ -13,6 +13,10 @@
     </top>
     <center>
         <VBox spacing="14" styleClass="content">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <TextField fx:id="searchField" promptText="Search name or index number" prefWidth="300"/>
+                <ComboBox fx:id="majorComboBox" prefWidth="220" promptText="Major"/>
+            </HBox>
             <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="firstNameColumn" text="First name"/>
