@@ -12,8 +12,20 @@
         </HBox>
     </top>
     <center>
-        <StackPane styleClass="content">
-            <Label text="The student table will appear here." styleClass="subtitle"/>
-        </StackPane>
+        <VBox spacing="14" styleClass="content">
+            <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="firstNameColumn" text="First name"/>
+                    <TableColumn fx:id="lastNameColumn" text="Last name"/>
+                    <TableColumn fx:id="indexColumn" text="Index number"/>
+                    <TableColumn fx:id="majorColumn" text="Major" prefWidth="220"/>
+                    <TableColumn fx:id="averageColumn" text="Average"/>
+                    <TableColumn fx:id="statusColumn" text="Status"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12">
+                <Button text="Delete selected" onAction="#handleDelete"/>
+            </HBox>
+        </VBox>
     </center>
 </BorderPane>
