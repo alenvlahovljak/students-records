@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Student list</title>
+    <style type="text/css">
+        @page { size: A4 landscape; margin: 16mm; }
+        body { font-family: UnicodeFont; color: #18344e; font-size: 9pt; }
+        h1 { font-size: 18pt; border-bottom: 2px solid #2474a9; padding-bottom: 6px; }
+        .muted { color: #596b7b; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 6px; border: 1px solid #d9e2ea; text-align: left; }
+        th { background-color: #edf4f9; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; }
+    </style>
+</head>
+<body>
+    <h1>Student list</h1>
+    <p class="muted">Date: {{date}} | Results: {{count}}</p>
+    <table>
+        <thead><tr><th>First name</th><th>Last name</th><th>Index number</th><th>Major</th><th>Average</th><th>Status</th></tr></thead>
+        <tbody>{{rows}}</tbody>
+    </table>
+</body>
+</html>

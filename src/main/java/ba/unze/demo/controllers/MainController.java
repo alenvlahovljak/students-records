@@ -4,6 +4,7 @@ import ba.unze.demo.StudentRecordsApplication;
 import ba.unze.demo.model.Student;
 import ba.unze.demo.model.UserSession;
 import ba.unze.demo.service.StudentData;
+import ba.unze.demo.service.PdfService;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.ObservableList;
@@ -19,8 +20,12 @@ import javafx.scene.control.Pagination;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
 
 import java.io.IOException;
+import java.io.File;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.Locale;
 
 public class MainController {
@@ -38,6 +43,7 @@ public class MainController {
     @FXML private TextField searchField;
     @FXML private ComboBox<String> majorComboBox;
     private final ObservableList<Student> students = StudentData.sampleStudents();
+    private final PdfService pdfService = new PdfService();
     private FilteredList<Student> filtered;
     private SortedList<Student> sorted;
     private StudentRecordsApplication application;
@@ -114,6 +120,58 @@ public class MainController {
             return;
         }
         students.remove(selected);
+    }
+
+    @FXML
+    private void handleExportSelected() {
+        Student selected = tableView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            new Alert(Alert.AlertType.WARNING, "Select a student in the table first.").showAndWait();
+            return;
+        }
+        Path destination = choosePdf("confirmation-" + selected.indexNumber() + ".pdf");
+        if (destination == null) return;
+        try {
+            pdfService.exportConfirmation(selected, destination);
+            showSuccess(destination);
+        } catch (IOException | RuntimeException exception) {
+            showError(exception);
+        }
+    }
+
+    @FXML
+    private void handleExportList() {
+        if (sorted.isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "There are no rows to export.").showAndWait();
+            return;
+        }
+        Path destination = choosePdf("student-list.pdf");
+        if (destination == null) return;
+        try {
+            // TODO: export all matching rows, not only the current page.
+            pdfService.exportList(List.copyOf(tableView.getItems()), destination);
+            showSuccess(destination);
+        } catch (IOException | RuntimeException exception) {
+            showError(exception);
+        }
+    }
+
+    private Path choosePdf(String suggestedName) {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Save PDF");
+        chooser.setInitialFileName(suggestedName);
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF document", "*.pdf"));
+        File file = chooser.showSaveDialog(tableView.getScene().getWindow());
+        return file == null ? null : file.toPath();
+    }
+
+    private void showSuccess(Path destination) {
+        new Alert(Alert.AlertType.INFORMATION, "PDF saved: " + destination).showAndWait();
+    }
+
+    private void showError(Exception exception) {
+        new Alert(Alert.AlertType.ERROR, "Export failed: " + exception.getMessage()).showAndWait();
+        exception.printStackTrace();
     }
 
     @FXML

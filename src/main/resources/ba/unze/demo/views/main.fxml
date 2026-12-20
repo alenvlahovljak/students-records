@@ -21,6 +21,8 @@
             <Label fx:id="pageLabel" styleClass="hint"/>
             <HBox spacing="12">
                 <Button text="Delete selected" onAction="#handleDelete"/>
+                <Button text="Export confirmation (PDF)" onAction="#handleExportSelected"/>
+                <Button text="Export list (PDF)" onAction="#handleExportList"/>
             </HBox>
         </VBox>
     </center>
